@@ -47,7 +47,7 @@ jobs:
           test -f build/robots.txt
           grep -q 'https://django-rls.com/sitemap.xml' build/robots.txt
           ! grep -q '/docs/next/' build/sitemap.xml
-          grep -q '/docs/2.0/intro' build/sitemap.xml
+          grep -q '/docs/1.0/intro' build/sitemap.xml
           grep -q '/docs/0.4/intro' build/sitemap.xml
 
       - name: Upload artifact
