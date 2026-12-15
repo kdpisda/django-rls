@@ -8,7 +8,7 @@ Django RLS provides management commands to help you manage Row Level Security in
 
 ## audit_rls
 
-**Added in 1.0.0.** Audit production readiness: verifies `ENABLE ROW LEVEL SECURITY`, `FORCE ROW LEVEL SECURITY`, and active policies on every `RLSModel` table. Warns on models using `CustomPolicy`.
+**Added in 2.0.0.** Audit production readiness: verifies `ENABLE ROW LEVEL SECURITY`, `FORCE ROW LEVEL SECURITY`, and active policies on every `RLSModel` table. Warns on models using `CustomPolicy`.
 
 ### Usage
 

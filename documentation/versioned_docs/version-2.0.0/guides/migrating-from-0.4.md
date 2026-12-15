@@ -4,13 +4,13 @@ sidebar_position: 7
 
 # Migrating from 0.4.x
 
-django-rls **1.0.0** is a major security release. It is **not** drop-in compatible if your app relied on session-based tenant context, identity re-assignment, or permissive `CustomPolicy` expressions.
+django-rls **2.0.0** is a major security release. It is **not** drop-in compatible if your app relied on session-based tenant context, identity re-assignment, or permissive `CustomPolicy` expressions.
 
 See the [0.4 documentation](/docs/0.4/intro) if you need to stay on the previous release line.
 
 ## Breaking changes summary
 
-| Area | 0.4.x | 1.0.0 |
+| Area | 0.4.x | 2.0.0 |
 |------|-------|-------|
 | Session `tenant_id` | Used by default | **Off** unless `ALLOW_SESSION_TENANT=True` |
 | Override `user_id` / `tenant_id` | Allowed | **Immutable** unless `system_rls_context()` |
@@ -41,7 +41,7 @@ Without the validator, any session value could select a tenant. Add membership c
 set_rls_context("user_id", other_user_id)
 ```
 
-**After (1.0.0):**
+**After (2.0.0):**
 
 ```python
 from django_rls.context import system_rls_context
@@ -64,7 +64,7 @@ DJANGO_RLS = {
 
 ### 4. CustomPolicy expressions
 
-Review any `CustomPolicy` using DML keywords (`INSERT`, `UPDATE`, `DELETE`) or blank expressions — they are rejected at construction time in 1.0.0.
+Review any `CustomPolicy` using DML keywords (`INSERT`, `UPDATE`, `DELETE`) or blank expressions — they are rejected at construction time in 2.0.0.
 
 ### 5. Production hardening (recommended)
 
@@ -99,7 +99,7 @@ from django_rls.db.functions import set_rls_context  # re-export
 ## Upgrade command
 
 ```bash
-pip install "django-rls>=1.0.0,<2.0.0"
+pip install "django-rls>=2.0.0,<3.0.0"
 ```
 
 Run your test suite against **real PostgreSQL** (`make test` locally). SQLite does not exercise RLS.

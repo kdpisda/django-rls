@@ -16,7 +16,7 @@ make test-cov          # with coverage
 
 See [Local Testing](../contributing/local_testing) for `scripts/run-tests.sh`, environment variables, and troubleshooting.
 
-## Basic testing setup (1.0.0+)
+## Basic testing setup (2.0.0+)
 
 Use `system_rls_context()` when switching identity. Identity keys are immutable once set unless you use a privileged scope.
 

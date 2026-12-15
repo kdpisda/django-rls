@@ -92,7 +92,7 @@ poetry run pytest
 
 1. **Always test with PostgreSQL** — SQLite does not enforce RLS.
 2. **Use `make test`** before opening a PR — same real-Postgres path as CI.
-3. **Use `system_rls_context()`** in tests when switching identity (1.0.0+).
+3. **Use `system_rls_context()`** in tests when switching identity (2.0.0+).
 4. **Do not mock `django_rls.context.connection`** for security tests — assert behavior via `get_rls_context()` on a live database.
 
 ## Troubleshooting

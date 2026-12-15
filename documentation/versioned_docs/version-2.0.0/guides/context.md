@@ -6,7 +6,7 @@ sidebar_position: 2
 
 RLS context (`rls.user_id`, `rls.tenant_id`, and custom keys) are PostgreSQL session variables read by your policies. They are **not** authentication — they tell PostgreSQL which identity to filter for on this connection.
 
-In **1.0.0**, context management lives in `django_rls.context`. Imports from `django_rls.db.functions` still work via re-exports.
+In **2.0.0**, context management lives in `django_rls.context`. Imports from `django_rls.db.functions` still work via re-exports.
 
 ## Middleware (HTTP requests)
 
@@ -32,7 +32,7 @@ assert get_rls_context("user_id") == "42"
 
 Use `system=True` when establishing identity from a trusted source (middleware, workers, tests).
 
-## Identity immutability (1.0.0)
+## Identity immutability (2.0.0)
 
 Once `user_id` or `tenant_id` is set, they cannot be overwritten unless you use a **privileged** scope:
 

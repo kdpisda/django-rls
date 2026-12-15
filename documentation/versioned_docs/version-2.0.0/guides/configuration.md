@@ -44,7 +44,7 @@ Recommended for production APIs and background workers where anonymous queries s
 
 ### `ALLOW_SESSION_TENANT` (default: `False`)
 
-When `True`, middleware may read `tenant_id` from `request.session`. **Disabled by default in 1.0.0** because session data is client-influenced.
+When `True`, middleware may read `tenant_id` from `request.session`. **Disabled by default in 2.0.0** because session data is client-influenced.
 
 Pair with `TENANT_MEMBERSHIP_VALIDATOR` when enabling.
 

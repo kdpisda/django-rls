@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or DELETE". `BasePolicy.get_using_expression()` is likewise now omitted for
   `INSERT`-only policies. (#72)
 
-## [1.0.0] - 2026-07-13
+## [2.0.0] - 2026-07-13
 
 Major security release. **Not backward compatible** with 0.4.x for apps that relied on
 session-based tenant context, identity re-assignment, or permissive `CustomPolicy`
@@ -124,7 +124,7 @@ expressions.
 ## [0.4.1] - 2026-06-01
 
 ### Added
-- Patch release prior to 1.0.0 security hardening.
+- Patch release prior to 2.0.0 security hardening.
 
 ## [0.2.0] - 2026-01-01
 
@@ -158,7 +158,7 @@ expressions.
 
 [unreleased]: https://github.com/kdpisda/django-rls/compare/v2.1.0...HEAD
 [2.1.0]: https://github.com/kdpisda/django-rls/compare/v2.0.1...v2.1.0
-[1.0.0]: https://github.com/kdpisda/django-rls/compare/v0.4.1...v1.0.0
+[2.0.0]: https://github.com/kdpisda/django-rls/compare/v0.4.1...v2.0.0
 [0.4.1]: https://github.com/kdpisda/django-rls/compare/v0.2.0...v0.4.1
 [0.2.0]: https://github.com/kdpisda/django-rls/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kdpisda/django-rls/releases/tag/v0.1.0
