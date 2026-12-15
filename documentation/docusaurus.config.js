@@ -57,9 +57,9 @@ const config = {
               label: '2.1',
               path: '2.1',
             },
-            '1.0.0': {
-              label: '1.0',
-              path: '1.0',
+            '2.0.0': {
+              label: '2.0',
+              path: '2.0',
             },
             '0.4.1': {
               label: '0.4',
@@ -91,6 +91,33 @@ const config = {
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
+        },
+      }),
+    ],
+  ],
+
+  // Redirect old /docs/1.0 URLs to their /docs/2.0 equivalents.
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      /** @type {import('@docusaurus/plugin-client-redirects').Options} */
+      ({
+        // The 2.0.0 docs were wrongly published under /docs/1.0 (there was never a 1.0.0).
+        redirects: [
+          // /docs/2.0 has no landing page of its own, so send the bare old version root to the intro.
+          { from: '/docs/1.0', to: '/docs/2.0/intro' },
+          // Bare /docs has no landing page; send it to the current (lastVersion 2.1) intro.
+          { from: '/docs', to: '/docs/2.1/intro' },
+        ],
+        createRedirects(existingPath) {
+          if (existingPath === '/docs/2.0' || existingPath.startsWith('/docs/2.0/')) {
+            return [existingPath.replace('/docs/2.0', '/docs/1.0')];
+          }
+          // Unversioned aliases (e.g. README links like /docs/intro) reach the current 2.1 docs.
+          if (existingPath.startsWith('/docs/2.1/')) {
+            return [existingPath.replace('/docs/2.1/', '/docs/')];
+          }
+          return undefined;
         },
       }),
     ],
